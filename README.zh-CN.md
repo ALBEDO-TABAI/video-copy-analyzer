@@ -7,7 +7,7 @@
 **🤖 Claude Skill** | AI 驱动的视频分析工具
 
 [![Claude 4.5 Opus](https://img.shields.io/badge/测试环境-Claude%204.5%20Opus-blue)](https://claude.ai)
-[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](LICENSE)
 
 </div>
 
@@ -167,4 +167,6 @@ video-copy-analyzer/
 
 ## 📝 许可证
 
-MIT License
+[MITNC-1.0](LICENSE)
+
+第三方贡献仍按原 MIT 许可授权，详见[第三方声明](THIRD_PARTY_NOTICES.md)。

@@ -7,7 +7,7 @@
 **🤖 Claude Skill** | AI-Powered Video Analysis
 
 [![Claude 4.5 Opus](https://img.shields.io/badge/Tested%20on-Claude%204.5%20Opus-blue)](https://claude.ai)
-[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](LICENSE)
 
 </div>
 
@@ -167,4 +167,6 @@ This is a **Claude Skill** that works with AI coding assistants:
 
 ## 📝 License
 
-MIT License
+[MITNC-1.0](LICENSE)
+
+See [third-party notices](THIRD_PARTY_NOTICES.md) for contributions that retain their original MIT terms.
