@@ -24,6 +24,10 @@
 
 ## 🚀 Quick Start
 
+### Try Online (No Local Setup)
+
+Want to see the output on a video before installing local dependencies? [Paste a video link or upload a video to run the transcript and three-dimensional analysis online](https://socialistic.ai/en/skill/video-copy-analyzer-5978e2?utm_source=github&utm_medium=readme&utm_campaign=20261220-trendy-video-script-tools&utm_content=hyperlink) (works with Bilibili/YouTube URLs or uploaded video files; no local Python, FFmpeg, or API key setup required).
+
 ### Prerequisites
 
 ```bash
