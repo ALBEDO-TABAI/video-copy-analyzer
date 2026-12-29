@@ -39,6 +39,8 @@ def main():
     all_ok = True
     missing = []
     
+    pip_install = []
+
     # 1. 检查 yt-dlp
     print("1️⃣ 检查 yt-dlp...")
     ok, version = check_command("yt-dlp")
@@ -46,9 +48,9 @@ def main():
         print(f"   ✅ yt-dlp: {version}")
     else:
         print("   ❌ yt-dlp 未安装")
-        missing.append("pip install yt-dlp")
+        pip_install.append("yt-dlp")
         all_ok = False
-    
+
     # 2. 检查 FFmpeg
     print("2️⃣ 检查 FFmpeg...")
     ok, version = check_command("ffmpeg", "-version")
@@ -58,18 +60,20 @@ def main():
         print("   ❌ FFmpeg 未安装")
         missing.append("下载 FFmpeg: https://ffmpeg.org/download.html")
         all_ok = False
-    
-    # 3. 检查 Python 依赖
-    print("3️⃣ 检查 Python 依赖...")
-    
+
+    # 3. 检查 Python 核心依赖（与 SKILL.md FunASR 主流程一致）
+    print("3️⃣ 检查 Python 核心依赖...")
+
     packages = {
-        "whisper": "openai-whisper",
+        "funasr": "funasr",
+        "modelscope": "modelscope",
+        "torch": "torch",
+        "torchaudio": "torchaudio",
         "pysrt": "pysrt",
         "dotenv": "python-dotenv",
-        "torch": "torch"
+        "requests": "requests",
     }
-    
-    pip_install = []
+
     for import_name, pip_name in packages.items():
         if check_python_package(import_name):
             print(f"   ✅ {pip_name}")
@@ -77,31 +81,42 @@ def main():
             print(f"   ❌ {pip_name} 未安装")
             pip_install.append(pip_name)
             all_ok = False
-    
-    # 4. 检查 CUDA (可选)
-    print("4️⃣ 检查 CUDA (可选)...")
+
+    # 4. 检查可选依赖
+    print("4️⃣ 检查可选依赖...")
+    optional_packages = {
+        "rapidocr_onnxruntime": "rapidocr-onnxruntime（烧录字幕 OCR）",
+        "whisper": "openai-whisper（英文/多语言备选）",
+    }
+    for import_name, label in optional_packages.items():
+        if check_python_package(import_name):
+            print(f"   ✅ {label}")
+        else:
+            print(f"   ⚠️ {label} 未安装（可选）")
+
+    # 5. 检查 CUDA (可选)
+    print("5️⃣ 检查 CUDA (可选)...")
     try:
         import torch
         if torch.cuda.is_available():
             print(f"   ✅ CUDA 可用: {torch.cuda.get_device_name(0)}")
         else:
-            print("   ⚠️ CUDA 不可用，将使用 CPU（转录速度较慢）")
+            print("   ⚠️ CUDA 不可用，将使用 CPU（FunASR/RapidOCR 支持 CPU 运行）")
     except ImportError:
         print("   ⚠️ PyTorch 未安装，无法检测 CUDA")
-    
+
     print()
     print("=" * 50)
-    
+
     if all_ok:
-        print("✅ 所有依赖已满足，可以使用 video-copy-analyzer！")
+        print("✅ 所有核心依赖已满足，可以使用 video-copy-analyzer！")
     else:
         print("❌ 存在缺失依赖，请执行以下命令安装：")
         print()
         if pip_install:
             print(f"   pip install {' '.join(pip_install)}")
         for cmd in missing:
-            if not cmd.startswith("pip"):
-                print(f"   {cmd}")
+            print(f"   {cmd}")
     
     print("=" * 50)
     return 0 if all_ok else 1
