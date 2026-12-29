@@ -24,6 +24,10 @@
 
 ## 🚀 快速开始
 
+### 在线体验（无需本地配置）
+
+想先看实际输出效果再决定是否本地部署？[粘贴视频链接或上传视频，直接在线生成文字稿与三维度分析报告](https://socialistic.ai/zh/skill/video-copy-analyzer-5978e2?utm_source=github&utm_medium=readme&utm_campaign=20261220-trendy-video-script-tools&utm_content=hyperlink)（支持 B站 / YouTube 链接或本地视频上传，无需本地安装 Python、FFmpeg 或配置 API Key）。
+
 ### 环境要求
 
 ```bash
